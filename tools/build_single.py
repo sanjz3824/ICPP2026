@@ -9,7 +9,9 @@ import base64
 import re
 from pathlib import Path
 
-root = Path(__file__).resolve().parent.parent / "site"
+root = Path(__file__).resolve().parent.parent
+if (root / "site" / "index.html").exists():
+    root = root / "site"
 html = (root / "index.html").read_text(encoding="utf-8")
 
 # Inline the stylesheet (keep the version query out of the match).
