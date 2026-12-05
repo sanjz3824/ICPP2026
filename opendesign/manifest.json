@@ -1,0 +1,29 @@
+{
+  "generated": "2026-12-01T16:55:09Z",
+  "sections": [
+    {
+      "id": "mockups",
+      "label": "Mockups",
+      "groups": [
+        {
+          "slug": "icpp-redesign",
+          "files": [
+            { "label": "program.html", "path": "mockups/icpp-redesign/program.html" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design-systems",
+      "label": "Design Systems",
+      "groups": [
+        {
+          "slug": "icpp-plasma",
+          "files": [
+            { "label": "colors_and_type.css", "path": "design-systems/icpp-plasma/colors_and_type.css" }
+          ]
+        }
+      ]
+    }
+  ]
+}

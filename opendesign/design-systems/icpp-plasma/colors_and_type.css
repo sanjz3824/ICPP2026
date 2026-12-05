@@ -1,0 +1,50 @@
+/* ICPP 2026 — Plasma design system
+   Extracted from the existing ICPP 2026 program site, then tightened.
+   Dark-first. One accent (cyan); violet/pink reserved for plasma imagery. */
+
+:root {
+  /* Surfaces */
+  --icpp-bg:        #06070e;
+  --icpp-surface:   #0b0e1a;
+  --icpp-surface-2: #111529;
+  --icpp-line:      rgba(255, 255, 255, 0.08);
+  --icpp-line-2:    rgba(255, 255, 255, 0.16);
+
+  /* Ink */
+  --icpp-ink:       #eef1ff;
+  --icpp-muted:     #99a2c1;
+  --icpp-dim:       #6b7495;
+
+  /* Accents */
+  --icpp-cyan:      #22d3ee;
+  --icpp-violet:    #8b5cf6;
+  --icpp-pink:      #f472b6;
+  --icpp-amber:     #fbbf24;
+
+  /* Theme codes */
+  --theme-nf:   #ff6b7a;
+  --theme-fp:   #a78bfa;
+  --theme-sap:  #fbbf24;
+  --theme-lpi:  #f472b6;
+  --theme-pbpa: #2dd4bf;
+  --theme-lap:  #4ade80;
+  --theme-cscp: #38bdf8;
+  --theme-pdd:  #c084fc;
+
+  /* Type */
+  --icpp-display: "Playfair Display", Georgia, serif;
+  --icpp-body:    "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --icpp-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Scale */
+  --icpp-h1: clamp(2.75rem, 11vw, 5.75rem);
+  --icpp-h2: clamp(1.9rem, 6.2vw, 3rem);
+  --icpp-h3: 1.15rem;
+  --icpp-body-size: 1rem;
+  --icpp-small: 0.8125rem;
+
+  /* Space */
+  --icpp-gap: 24px;
+  --icpp-section: 72px;
+  --icpp-radius: 14px;
+}

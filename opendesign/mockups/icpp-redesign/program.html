@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06070e">
+<title>ICPP 2026 · Scientific Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#06070e; --surface:#0b0e1a; --surface-2:#111529;
+    --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
+    --ink:#eef1ff; --muted:#99a2c1; --dim:#6b7495;
+    --cyan:#22d3ee; --violet:#8b5cf6; --pink:#f472b6;
+    --display:"Playfair Display",Georgia,serif;
+    --body:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--body);
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- nav ---------- */
+  header{position:sticky;top:0;z-index:30;background:rgba(6,7,14,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.01em}
+  .brand-mark{width:26px;height:26px;border-radius:50%;position:relative;flex-shrink:0;
+    background:conic-gradient(from 210deg,var(--cyan),var(--violet),var(--pink),var(--cyan));
+    box-shadow:0 0 18px rgba(34,211,238,.45)}
+  .brand-mark::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--bg)}
+  .brand b{font-size:16px;letter-spacing:.02em}
+  .brand span{font-family:var(--mono);font-size:12px;color:var(--cyan);margin-left:2px}
+  .nav-links{display:none;gap:26px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-right{display:flex;align-items:center;gap:8px}
+  .icon-btn{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}
+  .icon-btn span{display:block;width:16px;height:1.5px;background:currentColor;margin:2.5px 0;border-radius:2px}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:0 22px;border-radius:12px;font-family:var(--body);
+    font-size:15px;font-weight:600;border:1px solid transparent;cursor:pointer;
+    transition:transform .15s ease,background .2s ease,border-color .2s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--cyan);color:#04121a}
+  .btn-primary:hover{background:#5ce7fb}
+  .btn-ghost{border-color:var(--line-2);color:var(--ink);background:transparent}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .btn-sm{min-height:38px;padding:0 14px;font-size:13px;border-radius:10px}
+  .nav-pdf{display:none}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:36px 0 44px;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:-140px;right:-120px;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(139,92,246,.20),rgba(34,211,238,.06) 45%,transparent 70%);pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 20%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 20%,transparent 75%)}
+  .hero .wrap{position:relative;z-index:1}
+
+  .badge{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10.5px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--line);background:rgba(255,255,255,.02);
+    padding:8px 13px;border-radius:999px;margin-bottom:22px}
+  .badge i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);display:block}
+
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,11.4vw,90px);
+    line-height:.98;letter-spacing:-.02em;max-width:13ch}
+  h1 em{font-style:italic;font-weight:500;
+    background:linear-gradient(100deg,var(--cyan),var(--violet) 65%,var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .lede{margin-top:20px;max-width:46ch;font-size:16.5px;line-height:1.65;color:var(--muted)}
+  .lede strong{color:var(--ink);font-weight:600}
+
+  .meta{display:flex;flex-direction:column;gap:14px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+  .meta-item{display:flex;align-items:flex-start;gap:11px}
+  .meta-icon{width:18px;height:18px;flex-shrink:0;margin-top:2px;color:var(--cyan)}
+  .meta-item b{display:block;font-size:14.5px;font-weight:600;letter-spacing:.01em}
+  .meta-item small{display:block;font-size:12.5px;color:var(--dim);margin-top:1px}
+
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .cta-row .btn{flex:1 1 190px}
+
+  /* countdown */
+  .countdown{margin-top:30px;border:1px solid var(--line);background:rgba(255,255,255,.02);
+    border-radius:14px;padding:16px 18px}
+  .countdown-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+  .cd-units{display:flex;align-items:flex-end;gap:14px}
+  .cd b{font-family:var(--mono);font-size:29px;font-weight:500;line-height:1;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums}
+  .cd small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--dim);margin-top:5px}
+  .cd-sep{font-family:var(--mono);font-size:22px;color:var(--dim);line-height:1;padding-bottom:16px}
+
+  /* hero visual */
+  .stage{margin-top:36px;position:relative;border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;background:var(--surface)}
+  .stage img{display:block;width:100%;height:clamp(190px,46vw,300px);object-fit:cover;object-position:center 35%}
+  .stage::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(6,7,14,.92) 4%,rgba(6,7,14,.25) 46%,transparent 72%)}
+  .stage-cap{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;
+    display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .stage-cap .live{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);
+    font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+  .stage-cap .live i{width:5px;height:5px;border-radius:50%;background:var(--cyan);display:block;
+    box-shadow:0 0 8px var(--cyan)}
+  .stage-cap .n{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+
+  /* ---------- stats ---------- */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+  .stats-grid{display:grid;grid-template-columns:repeat(2,1fr)}
+  .stat{padding:20px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat:nth-child(2n){border-right:0}
+  .stat b{display:block;font-family:var(--mono);font-size:26px;font-weight:500;letter-spacing:-.02em;color:var(--cyan)}
+  .stat span{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+
+  /* ---------- sections ---------- */
+  section.block{padding:48px 0;border-bottom:1px solid var(--line)}
+  .eyebrow{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10.5px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+  .eyebrow::before{content:"";width:18px;height:1px;background:var(--cyan);display:block}
+  h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,7.4vw,48px);
+    line-height:1.04;letter-spacing:-.02em;max-width:18ch}
+  h2 em{font-style:italic;font-weight:500;color:var(--cyan)}
+  .section-lead{margin-top:12px;font-size:15.5px;line-height:1.65;color:var(--muted);max-width:52ch}
+
+  /* ---------- program ---------- */
+  .tabs{display:flex;gap:8px;overflow-x:auto;margin:26px -20px 0;padding:0 20px 4px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;min-width:78px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;
+    background:transparent;color:var(--muted);text-align:left;cursor:pointer;font-family:var(--body)}
+  .tab .dow{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim)}
+  .tab .num{display:block;font-family:var(--display);font-size:22px;line-height:1.1;margin-top:2px}
+  .tab[aria-selected="true"]{background:var(--surface-2);border-color:rgba(34,211,238,.45);color:var(--ink)}
+  .tab[aria-selected="true"] .dow{color:var(--cyan)}
+
+  .day-head{display:flex;flex-direction:column;gap:6px;
+    margin-top:26px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .day-head h3{font-family:var(--display);font-size:20px;font-weight:600;white-space:nowrap}
+  .day-head span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+
+  .tl{list-style:none}
+  .tl li{display:grid;grid-template-columns:66px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .tl li:last-child{border-bottom:0}
+  .time{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.02em;padding-top:2px}
+  .what b{display:block;font-size:15px;font-weight:600;letter-spacing:.005em}
+  .what small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+  .tl li.hi .what b{color:var(--cyan)}
+  .talks{list-style:none;margin-top:9px;display:flex;flex-direction:column;gap:6px}
+  .talks li{display:flex;gap:9px;font-size:13px;color:var(--muted);border:0;padding:0}
+  .talks li .t{font-family:var(--mono);font-size:10.5px;color:var(--dim);flex:0 0 52px;padding-top:1px}
+  .talks li .n{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;
+    letter-spacing:.06em;padding:5px 9px;border-radius:999px;border:1px solid var(--line);
+    color:var(--muted);background:rgba(255,255,255,.02)}
+  .chip i{width:5px;height:5px;border-radius:50%;display:block}
+
+  /* ---------- themes ---------- */
+  .themes{display:grid;gap:0;margin-top:24px;border-top:1px solid var(--line)}
+  .theme{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .theme-code{font-family:var(--mono);font-size:10px;letter-spacing:.06em;font-weight:500;
+    min-width:46px;color:var(--tc)}
+  .theme-name{font-size:14.5px;font-weight:500}
+  .theme-dot{width:7px;height:7px;border-radius:50%;background:var(--tc);margin-left:auto;flex-shrink:0;
+    box-shadow:0 0 10px color-mix(in srgb,var(--tc) 70%,transparent)}
+
+  /* ---------- speakers ---------- */
+  .speakers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}
+  .spk{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+  .spk .ph{position:relative}
+  .spk img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center center;filter:grayscale(.2) contrast(1.02)}
+  .cc{position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;
+    text-transform:uppercase;padding:3px 7px;border-radius:999px;color:rgba(238,241,255,.92);
+    background:rgba(6,7,14,.6);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+  .spk .info{padding:11px 12px 13px}
+  .spk b{display:block;font-size:13px;font-weight:600;line-height:1.25}
+  .spk small{display:block;font-size:11px;color:var(--dim);margin-top:3px;line-height:1.35}
+  .spk .info p{margin-top:6px;font-size:11px;line-height:1.45;color:var(--muted)}
+  .spk-more{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:16px;padding:15px 16px;border:1px dashed var(--line-2);border-radius:14px}
+  .spk-more span{font-size:13px;color:var(--muted)}
+  .spk-more b{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+
+  /* ---------- invited speakers ---------- */
+  .invited{margin-top:42px;padding-top:32px;border-top:1px solid var(--line)}
+  .inv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+  .inv-head h3{font-family:var(--display);font-size:clamp(26px,6vw,36px);font-weight:700;line-height:1.06}
+  .inv-head h3 em{font-style:italic;color:var(--cyan)}
+  .inv-head .eyebrow{margin-bottom:10px}
+  .inv-count{font-family:var(--mono);font-size:11px;color:var(--cyan);padding:5px 11px;
+    border:1px solid rgba(34,211,238,.3);border-radius:999px;background:rgba(34,211,238,.06)}
+  .inv-lead{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--muted);max-width:56ch}
+  .inv-grid{display:grid;gap:0;margin-top:14px;border-top:1px solid var(--line)}
+  .inv{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}
+  .inv-av{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;
+    background:var(--surface-2);border:1px solid var(--line);font-family:var(--mono);
+    font-size:10px;letter-spacing:.04em;color:var(--dim)}
+  .inv-body{min-width:0}
+  .inv-body b{display:block;font-size:13.5px;font-weight:500;line-height:1.3}
+  .inv-body small{display:block;font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.4}
+  @media (min-width:640px){.inv-grid{grid-template-columns:repeat(2,1fr);column-gap:28px}}
+
+  /* ---------- cta ---------- */
+  .cta{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;
+    padding:34px 22px;background:linear-gradient(160deg,rgba(34,211,238,.10),rgba(139,92,246,.08) 55%,transparent)}
+  .cta h2{font-size:clamp(28px,7vw,42px)}
+  .cta p{margin-top:12px;font-size:14.5px;color:var(--muted);max-width:44ch}
+  .cta .cta-row{margin-top:22px}
+  .cta .cta-row .btn{flex:1 1 100%}
+
+  /* ---------- footer ---------- */
+  footer{padding:30px 0 40px}
+  .foot{display:flex;flex-direction:column;gap:14px;font-size:12px;color:var(--dim)}
+  .foot .brand b{font-size:14px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:16px}
+  .foot-links a:hover{color:var(--ink)}
+
+  /* ---------- responsive ---------- */
+  @media (min-width:640px){
+    .day-head{flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px}
+    .stats-grid{grid-template-columns:repeat(5,1fr)}
+    .stat{border-bottom:0}
+    .stat:nth-child(2n){border-right:1px solid var(--line)}
+    .stat:last-child{border-right:0}
+    .speakers{grid-template-columns:repeat(3,1fr)}
+    .cta .cta-row{justify-content:flex-start}
+    .cta .cta-row .btn{flex:0 0 auto}
+    .themes{grid-template-columns:repeat(2,1fr);column-gap:32px}
+  }
+  @media (min-width:860px){
+    .nav-links{display:flex}
+    .nav-pdf{display:inline-flex}
+    .hero{padding:64px 0 72px}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+    .stage{margin-top:6px}
+    .stage img{height:420px}
+    section.block{padding:76px 0}
+    .speakers{grid-template-columns:repeat(3,1fr)}
+    .foot{flex-direction:row;align-items:center;justify-content:space-between}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><b>ICPP</b><span>2026</span></a>
+    <nav class="nav-links">
+      <a href="#program">Program</a>
+      <a href="#themes">Themes</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#register">Registration</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-ghost btn-sm nav-pdf" href="#program">Program PDF</a>
+      <button class="icon-btn" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="badge"><i></i>22nd International Congress on Plasma Physics</div>
+          <h1>The universe runs on <em>plasma.</em></h1>
+          <p class="lede">
+            Six days with the world's plasma community — fusion energy, magnetic fields
+            and the cosmos. Explore the complete <strong>ICPP 2026</strong> program.
+          </p>
+
+          <div class="meta">
+            <div class="meta-item">
+              <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>
+              <span><b>06 – 11 December 2026</b><small>Sunday to Friday</small></span>
+            </div>
+            <div class="meta-item">
+              <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span><b>Hyderabad, India</b><small>Leonia Holistic Destination, Shamirpet</small></span>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#program">Explore the program</a>
+            <a class="btn btn-ghost" href="#speakers">Plenary speakers</a>
+          </div>
+
+          <div class="countdown">
+            <span class="countdown-label">Congress begins in</span>
+            <div class="cd-units">
+              <div class="cd"><b>04</b><small>days</small></div>
+              <span class="cd-sep">:</span>
+              <div class="cd"><b>11</b><small>hrs</small></div>
+              <span class="cd-sep">:</span>
+              <div class="cd"><b>26</b><small>min</small></div>
+              <span class="cd-sep">:</span>
+              <div class="cd"><b>38</b><small>sec</small></div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="stage">
+          <img src="assets/hero-stage.webp" alt="Keynote speaker on stage at the plasma science conference">
+          <figcaption class="stage-cap">
+            <span class="live"><i></i>On the stage</span>
+            <span class="n">17 plenary voices</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat"><b>06</b><span>Days of science</span></div>
+        <div class="stat"><b>08</b><span>Research themes</span></div>
+        <div class="stat"><b>17</b><span>Plenary speakers</span></div>
+        <div class="stat"><b>75</b><span>Invited speakers</span></div>
+        <div class="stat"><b>2026</b><span>Hyderabad, India</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRAM -->
+  <section class="block" id="program">
+    <div class="wrap">
+      <div class="eyebrow">Scientific program</div>
+      <h2>Plan your <em>days</em></h2>
+      <p class="section-lead">Pick a day to see the full timetable — plenaries, parallel sessions, breaks and social events, all in one place.</p>
+
+      <div class="tabs" role="tablist" aria-label="Choose program day">
+        <button class="tab" role="tab" aria-selected="false"><span class="dow">SUN</span><span class="num">06</span></button>
+        <button class="tab" role="tab" aria-selected="true"><span class="dow">MON</span><span class="num">07</span></button>
+        <button class="tab" role="tab" aria-selected="false"><span class="dow">TUE</span><span class="num">08</span></button>
+        <button class="tab" role="tab" aria-selected="false"><span class="dow">WED</span><span class="num">09</span></button>
+        <button class="tab" role="tab" aria-selected="false"><span class="dow">THU</span><span class="num">10</span></button>
+        <button class="tab" role="tab" aria-selected="false"><span class="dow">FRI</span><span class="num">11</span></button>
+      </div>
+
+      <div class="day-head">
+        <h3>Monday, 7 December</h3>
+        <span>Day 01 · Opening</span>
+      </div>
+
+      <ul class="tl">
+        <li>
+          <span class="time">09:30</span>
+          <div class="what"><b>Opening Ceremony</b><small>Followed by tea and coffee</small></div>
+        </li>
+        <li class="hi">
+          <span class="time">10:30</span>
+          <div class="what">
+            <b>Plenary Session I</b>
+            <ul class="talks">
+              <li><span class="t">10:30</span><span class="n">Chandrashekhar Joshi</span></li>
+              <li><span class="t">11:10</span><span class="n">Cary Forest</span></li>
+              <li><span class="t">11:50</span><span class="n">Takeshi Matsumoto</span></li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="time">12:30</span>
+          <div class="what"><b>Lunch</b><small>Leonia Holistic Destination</small></div>
+        </li>
+        <li>
+          <span class="time">14:00</span>
+          <div class="what">
+            <b>Parallel Sessions · A</b>
+            <div class="chips">
+              <span class="chip"><i style="background:#ff6b7a"></i>NF</span>
+              <span class="chip"><i style="background:#f472b6"></i>LPI</span>
+              <span class="chip"><i style="background:#a78bfa"></i>FP</span>
+              <span class="chip"><i style="background:#fbbf24"></i>SAP</span>
+              <span class="chip"><i style="background:#4ade80"></i>LAP</span>
+            </div>
+          </div>
+        </li>
+        <li class="hi">
+          <span class="time">16:00</span>
+          <div class="what">
+            <b>Plenary Session II</b>
+            <ul class="talks">
+              <li><span class="t">16:00</span><span class="n">Tomo-Hiko Watanabe</span></li>
+              <li><span class="t">16:40</span><span class="n">Troy Carter</span></li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="time">19:00</span>
+          <div class="what"><b>High Tea with Poster Session</b><small>Networking with poster presenters</small></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- THEMES -->
+  <section class="block" id="themes">
+    <div class="wrap">
+      <div class="eyebrow">Conference themes</div>
+      <h2>Eight windows into <em>plasma</em></h2>
+
+      <div class="themes">
+        <div class="theme" style="--tc:#ff6b7a"><span class="theme-code">NF</span><span class="theme-name">Nuclear Fusion</span><span class="theme-dot"></span></div>
+        <div class="theme" style="--tc:#a78bfa"><span class="theme-code">FP</span><span class="theme-name">Fundamental Plasma</span><span class="theme-dot"></span></div>
+        <div class="theme" style="--tc:#fbbf24"><span class="theme-code">SAP</span><span class="theme-name">Space &amp; Astrophysical</span><span class="theme-dot"></span></div>
+        <div class="theme" style="--tc:#f472b6"><span class="theme-code">LPI</span><span class="theme-name">Laser Plasma Interaction</span><span class="theme-dot"></span></div>
+        <div class="theme" style="--tc:#2dd4bf"><span class="theme-code">PBPA</span><span class="theme-name">Plasma Based Acceleration</span><span class="theme-dot"></span></div>
+        <div class="theme" style="--tc:#4ade80"><span class="theme-code">LAP</span><span class="theme-name">Low Temp. &amp; Applied</span><span class="theme-dot"></span></div>
+        <div class="theme" style="--tc:#38bdf8"><span class="theme-code">CSCP</span><span class="theme-name">Complex &amp; Strongly Coupled</span><span class="theme-dot"></span></div>
+        <div class="theme" style="--tc:#c084fc"><span class="theme-code">PDD</span><span class="theme-name">Diagnostics &amp; Devices</span><span class="theme-dot"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEAKERS -->
+  <section class="block" id="speakers">
+    <div class="wrap">
+      <div class="eyebrow">On the stage</div>
+      <h2>Plenary <em>speakers</em></h2>
+      <p class="section-lead">Leading voices from across the globe share their latest results and perspectives.</p>
+
+      <div class="speakers">
+        <article class="spk"><div class="ph"><img src="assets/paul-bellan.jpg" alt="Portrait of Paul Bellan" width="640" height="640" loading="lazy"><span class="cc">USA</span></div><div class="info"><b>Paul M. Bellan</b><small>Caltech</small><p>Laboratory astrophysics, plasma jets &amp; magnetic reconnection</p></div></article>
+        <article class="spk"><div class="ph"><img src="assets/gianluca-gregori.jpg" alt="Portrait of Gianluca Gregori" width="640" height="640" loading="lazy"><span class="cc">UK</span></div><div class="info"><b>Gianluca Gregori</b><small>University of Oxford</small><p>Laser–plasma interaction &amp; laboratory astrophysics</p></div></article>
+        <article class="spk"><div class="ph"><img src="assets/chandrashekhar-joshi.jpg" alt="Portrait of Chandrashekhar Joshi" width="640" height="640" loading="lazy"><span class="cc">USA</span></div><div class="info"><b>Chandrashekhar Joshi</b><small>University of California</small><p>Plasma wakefield acceleration of electrons</p></div></article>
+        <article class="spk"><div class="ph"><img src="assets/mahendra-verma.jpg" alt="Portrait of Mahendra Verma" width="640" height="640" loading="lazy"><span class="cc">India</span></div><div class="info"><b>Mahendra Verma</b><small>IIT Kanpur</small><p>Turbulence, dynamos &amp; complex plasma flows</p></div></article>
+        <article class="spk"><div class="ph"><img src="assets/abhijit-sen.jpg" alt="Portrait of Abhijit Sen" width="640" height="640" loading="lazy"><span class="cc">India</span></div><div class="info"><b>Abhijit Sen</b><small>Institute for Plasma Research</small><p>Nonlinear plasma dynamics &amp; wave–particle interaction</p></div></article>
+        <article class="spk"><div class="ph"><img src="assets/victor-malka.jpg" alt="Portrait of Victor Malka" width="640" height="640" loading="lazy"><span class="cc">Romania</span></div><div class="info"><b>Victor Malka</b><small>ELI-NP</small><p>Laser wakefield accelerators &amp; compact sources</p></div></article>
+        <article class="spk"><div class="ph"><img src="assets/edward-thomas.jpg" alt="Portrait of Edward Thomas Jr." width="640" height="640" loading="lazy"><span class="cc">USA</span></div><div class="info"><b>Edward Thomas Jr.</b><small>Auburn University (COSAM)</small><p>Dusty plasmas, waves &amp; strongly coupled systems</p></div></article>
+        <article class="spk"><div class="ph"><img src="assets/takeshi-matsumoto.jpg" alt="Portrait of Takeshi Matsumoto" width="640" height="640" loading="lazy"><span class="cc">Japan</span></div><div class="info"><b>Takeshi Matsumoto</b><small>Kyoto University</small><p>Plasma turbulence &amp; transport theory</p></div></article>
+        <article class="spk"><div class="ph"><img src="assets/tomo-hiko-watanabe.jpg" alt="Portrait of Tomo-Hiko Watanabe" width="640" height="640" loading="lazy"><span class="cc">Japan</span></div><div class="info"><b>Tomo-Hiko Watanabe</b><small>Nagoya University</small><p>Gyrokinetic simulation of fusion plasmas</p></div></article>
+        <article class="spk"><div class="ph"><img src="assets/carolyn-kuranz.jpg" alt="Portrait of Carolyn Kuranz" width="640" height="640" loading="lazy"><span class="cc">USA</span></div><div class="info"><b>Carolyn Kuranz</b><small>University of Michigan</small><p>High-energy-density plasmas &amp; laboratory astrophysics</p></div></article>
+        <article class="spk"><div class="ph"><img src="assets/nam-chang-hee.jpg" alt="Portrait of Chang Hee Nam" width="640" height="640" loading="lazy"><span class="cc">South Korea</span></div><div class="info"><b>Chang Hee Nam</b><small>GIST</small><p>Relativistic laser–plasma physics &amp; attosecond science</p></div></article>
+        <article class="spk"><div class="ph"><img src="assets/troy-carter.jpg" alt="Portrait of Troy A. Carter" width="640" height="640" loading="lazy"><span class="cc">USA</span></div><div class="info"><b>Troy A. Carter</b><small>Oak Ridge National Laboratory</small><p>Magnetic reconnection &amp; basic plasma experiments</p></div></article>
+        <article class="spk"><div class="ph"><img src="assets/dominique-escande.jpg" alt="Portrait of Dominique Escande" width="640" height="640" loading="lazy"><span class="cc">France</span></div><div class="info"><b>Dominique Escande</b><small>Aix-Marseille Université</small><p>Hamiltonian chaos &amp; self-organisation in plasmas</p></div></article>
+        <article class="spk"><div class="ph"><img src="assets/cary-forest.jpg" alt="Portrait of Cary Forest" width="640" height="640" loading="lazy"><span class="cc">USA</span></div><div class="info"><b>Cary Forest</b><small>University of Wisconsin</small><p>Magnetic confinement, dynamo &amp; plasma propulsion</p></div></article>
+        <article class="spk"><div class="ph"><img src="assets/amitava-bhattacharjee.jpg" alt="Portrait of Amitava Bhattacharjee" width="640" height="640" loading="lazy"><span class="cc">USA</span></div><div class="info"><b>Amitava Bhattacharjee</b><small>Princeton University</small><p>Magnetic reconnection &amp; MHD theory</p></div></article>
+        <article class="spk"><div class="ph"><img src="assets/kohnosuke-sato.jpg" alt="Portrait of Kohnosuke Sato" width="640" height="640" loading="lazy"><span class="cc">Japan</span></div><div class="info"><b>Kohnosuke Sato</b><small>Kyushu University</small><p>Spherical tokamaks &amp; steady-state fusion</p></div></article>
+        <article class="spk"><div class="ph"><img src="assets/swadesh-mahajan.jpg" alt="Portrait of Swadesh Mahajan" width="640" height="640" loading="lazy"><span class="cc">USA</span></div><div class="info"><b>Swadesh Mahajan</b><small>University of Texas</small><p>Plasma theory, relaxation &amp; fusion concepts</p></div></article>
+      </div>
+
+      <div class="spk-more">
+        <span>17 plenary · 75 invited speakers</span>
+        <b>View all →</b>
+      </div>
+
+      <div class="invited" id="invited">
+        <div class="inv-head"><div><div class="eyebrow">The wider programme</div><h3>Invited <em>speakers</em></h3></div><span class="inv-count">75</span></div>
+        <p class="inv-lead">Seventy-five researchers from universities and laboratories across the world, leading the parallel sessions.</p>
+        <div class="inv-grid">
+        <div class="inv"><span class="inv-av">AK</span><span class="inv-body"><b>Alika Khare</b><small>IIT Guwahati</small></span></div>
+        <div class="inv"><span class="inv-av">AJ</span><span class="inv-body"><b>Allard Jan van Marle</b><small>Racah Institute of Physics, Hebrew University of Jerusalem</small></span></div>
+        <div class="inv"><span class="inv-av">AK</span><span class="inv-body"><b>Animesh Kuley</b><small>Indian Institute of Science Bangalore</small></span></div>
+        <div class="inv"><span class="inv-av">AR</span><span class="inv-body"><b>Arnab Rai Choudhuri</b><small>Indian Institute of Science</small></span></div>
+        <div class="inv"><span class="inv-av">BP</span><span class="inv-body"><b>Bhooshan Paradkar</b><small>UM-DAE CEBS, Mumbai</small></span></div>
+        <div class="inv"><span class="inv-av">CH</span><span class="inv-body"><b>Christian Hopf</b><small>Max Planck Institute for Plasma Physics</small></span></div>
+        <div class="inv"><span class="inv-av">CR</span><span class="inv-body"><b>Chuang Ren</b><small>University of Rochester</small></span></div>
+        <div class="inv"><span class="inv-av">DM</span><span class="inv-body"><b>Daniele Margarone</b><small>Extreme Light Infrastructure</small></span></div>
+        <div class="inv"><span class="inv-av">EK</span><span class="inv-body"><b>Elizabeth Kautz</b><small>North Carolina State University</small></span></div>
+        <div class="inv"><span class="inv-av">ED</span><span class="inv-body"><b>Emmanuel d&#x27;Humieres</b><small>Univ. Bordeaux</small></span></div>
+        <div class="inv"><span class="inv-av">ER</span><span class="inv-body"><b>Eric Robert</b><small>CNRS</small></span></div>
+        <div class="inv"><span class="inv-av">FM</span><span class="inv-body"><b>Fulvio Militello</b><small>UKAEA</small></span></div>
+        <div class="inv"><span class="inv-av">GC</span><span class="inv-body"><b>Gabriele Cristoforetti</b><small>Istituto Nazionale di Ottica - CNR</small></span></div>
+        <div class="inv"><span class="inv-av">GV</span><span class="inv-body"><b>Geert Verdoolaege</b><small>Ghent University</small></span></div>
+        <div class="inv"><span class="inv-av">HH</span><span class="inv-body"><b>Hideaki Habara</b><small>Graduate School of Engineering, The University of Osaka</small></span></div>
+        <div class="inv"><span class="inv-av">HS</span><span class="inv-body"><b>Hiroshi Sawada</b><small>University of Nevada Reno</small></span></div>
+        <div class="inv"><span class="inv-av">HT</span><span class="inv-body"><b>Hiroshi Tanabe</b><small>University of Tokyo</small></span></div>
+        <div class="inv"><span class="inv-av">HS</span><span class="inv-body"><b>Hyyong Suk</b><small>Gwangju Institute of Science and Technology</small></span></div>
+        <div class="inv"><span class="inv-av">IP</span><span class="inv-body"><b>Ishay Pomerantz</b><small>Tel-Aviv University</small></span></div>
+        <div class="inv"><span class="inv-av">JG</span><span class="inv-body"><b>John Goree</b><small>University of Iowa, USA</small></span></div>
+        <div class="inv"><span class="inv-av">JG</span><span class="inv-body"><b>Jonathan Graves</b><small>Swiss Plasma Centre, EPFL</small></span></div>
+        <div class="inv"><span class="inv-av">JJ</span><span class="inv-body"><b>Julio J Martinell</b><small>Institute of Nuclear Sciences, Universidad Nacional Autonoma de Mexico</small></span></div>
+        <div class="inv"><span class="inv-av">KH</span><span class="inv-body"><b>Kai Huang</b><small>National Institutes for Quantum Science and Technology</small></span></div>
+        <div class="inv"><span class="inv-av">KM</span><span class="inv-body"><b>Ken McClements</b><small>UKAEA</small></span></div>
+        <div class="inv"><span class="inv-av">KJ</span><span class="inv-body"><b>Kieran Joseph McCarthy</b><small>Ciemat</small></span></div>
+        <div class="inv"><span class="inv-av">MF</span><span class="inv-body"><b>Marie-Christine Firpo</b><small>CNRS</small></span></div>
+        <div class="inv"><span class="inv-av">ME</span><span class="inv-body"><b>Mark Eric Dieckmann</b><small>Linkoping University</small></span></div>
+        <div class="inv"><span class="inv-av">MH</span><span class="inv-body"><b>Matthew Hole</b><small>Australian National University</small></span></div>
+        <div class="inv"><span class="inv-av">MP</span><span class="inv-body"><b>Maya Padivattathumana</b><small>IRFM, CEA</small></span></div>
+        <div class="inv"><span class="inv-av">MH</span><span class="inv-body"><b>MinSup Hur</b><small>UNIST</small></span></div>
+        <div class="inv"><span class="inv-av">MG</span><span class="inv-body"><b>Murthy Gudipati</b><small>California Institute of Technology</small></span></div>
+        <div class="inv"><span class="inv-av">NK</span><span class="inv-body"><b>Naveen Kumar</b><small>Heidelberg University</small></span></div>
+        <div class="inv"><span class="inv-av">NJ</span><span class="inv-body"><b>Neeraj Jain</b><small>He3Lumina/TU Berlin</small></span></div>
+        <div class="inv"><span class="inv-av">ND</span><span class="inv-body"><b>Nilakshi Das</b><small>Tezpur University</small></span></div>
+        <div class="inv"><span class="inv-av">NS</span><span class="inv-body"><b>Nishant Sirse</b><small>Centre for Scientific and Applied Research, IPS Academy</small></span></div>
+        <div class="inv"><span class="inv-av">PT</span><span class="inv-body"><b>Paul Terry</b><small>University of Wisconsin-Madison</small></span></div>
+        <div class="inv"><span class="inv-av">PP</span><span class="inv-body"><b>Prakriti Pal Choudhury</b><small>University of Oxford</small></span></div>
+        <div class="inv"><span class="inv-av">RS</span><span class="inv-body"><b>Rameswar Singh</b><small>UCSD</small></span></div>
+        <div class="inv"><span class="inv-av">RS</span><span class="inv-body"><b>Richard Sydora</b><small>University of Alberta, Canada</small></span></div>
+        <div class="inv"><span class="inv-av">RS</span><span class="inv-body"><b>Rodion Stepanov</b><small>Russian Academy of Sciences</small></span></div>
+        <div class="inv"><span class="inv-av">SM</span><span class="inv-body"><b>Sadayoshi Murakami</b><small>Kyoto University</small></span></div>
+        <div class="inv"><span class="inv-av">SC</span><span class="inv-body"><b>Saikat Chakraborty Thakur</b><small>Auburn University</small></span></div>
+        <div class="inv"><span class="inv-av">SB</span><span class="inv-body"><b>Santanu Banerjee</b><small>Princeton Plasma Physics Laboratory</small></span></div>
+        <div class="inv"><span class="inv-av">SS</span><span class="inv-body"><b>Sarveshwar Sharma</b><small>Institute for Plasma Research</small></span></div>
+        <div class="inv"><span class="inv-av">SY</span><span class="inv-body"><b>Sharad Yadav</b><small>Sardar Vallabhbhai National Institute of Technology Surat</small></span></div>
+        <div class="inv"><span class="inv-av">SS</span><span class="inv-body"><b>Subir Sarkar</b><small>University of Oxford</small></span></div>
+        <div class="inv"><span class="inv-av">SP</span><span class="inv-body"><b>Subrata Pradhan</b><small>SPiZ NFusE Pvt Ltd</small></span></div>
+        <div class="inv"><span class="inv-av">SS</span><span class="inv-body"><b>Sudip Sengupta</b><small>Institute For Plasma Research</small></span></div>
+        <div class="inv"><span class="inv-av">SK</span><span class="inv-body"><b>Suraj Kumar Sinha</b><small>Pondicherry University</small></span></div>
+        <div class="inv"><span class="inv-av">SK</span><span class="inv-body"><b>Sushil Kumar Singh</b><small>Institute of Plasma Physics, Prague, Czech Republic</small></span></div>
+        <div class="inv"><span class="inv-av">TO</span><span class="inv-body"><b>Takayuki Ohta</b><small>Meijo University</small></span></div>
+        <div class="inv"><span class="inv-av">TM</span><span class="inv-body"><b>Tito Mendonca</b><small>Instituto Superior Tecnico, Universidade de Lisboa</small></span></div>
+        <div class="inv"><span class="inv-av">TM</span><span class="inv-body"><b>Tomohiro Morisaki</b><small>National Institute for Fusion Science</small></span></div>
+        <div class="inv"><span class="inv-av">VS</span><span class="inv-body"><b>Vikrant Saxena</b><small>IIT Delhi</small></span></div>
+        <div class="inv"><span class="inv-av">VK</span><span class="inv-body"><b>Vladimir Kocharovsky</b><small>IAP RAS</small></span></div>
+        <div class="inv"><span class="inv-av">VL</span><span class="inv-body"><b>Vladimir Lipp</b><small>European XFEL</small></span></div>
+        <div class="inv"><span class="inv-av">HJ</span><span class="inv-body"><b>Hogun Jhang</b><small>Korea Institute of Fusion Energy</small></span></div>
+        <div class="inv"><span class="inv-av">SB</span><span class="inv-body"><b>Sayak Bose</b><small>Princeton Plasma Physics Laboratory</small></span></div>
+        <div class="inv"><span class="inv-av">JB</span><span class="inv-body"><b>Jean-Paul Booth</b><small>LPP-CNRS</small></span></div>
+        <div class="inv"><span class="inv-av">HK</span><span class="inv-body"><b>HyungTaek KIM</b><small>Gwangju Institute of Science and Technology</small></span></div>
+        <div class="inv"><span class="inv-av">AG</span><span class="inv-body"><b>Akanksha Gupta</b><small>Maulana Azad National Institute of Technology</small></span></div>
+        <div class="inv"><span class="inv-av">TM</span><span class="inv-body"><b>Tony Murphy</b><small>CSIRO</small></span></div>
+        <div class="inv"><span class="inv-av">SL</span><span class="inv-body"><b>Sebastien Le Pape</b><small>Ecole Polytechnique</small></span></div>
+        <div class="inv"><span class="inv-av">PA</span><span class="inv-body"><b>Pankaj Attri</b><small>Kyushu University</small></span></div>
+        <div class="inv"><span class="inv-av">SB</span><span class="inv-body"><b>Sudeep Bhattacharjee</b><small>IIT Kanpur</small></span></div>
+        <div class="inv"><span class="inv-av">BB</span><span class="inv-body"><b>Biswajit Bora</b><small>CCHEN</small></span></div>
+        <div class="inv"><span class="inv-av">YS</span><span class="inv-body"><b>Youichi Sakawa</b><small>University of Osaka</small></span></div>
+        <div class="inv"><span class="inv-av">PG</span><span class="inv-body"><b>Paul Gibbon</b><small>Forschungszentrum Juelich</small></span></div>
+        <div class="inv"><span class="inv-av">PG</span><span class="inv-body"><b>Petru Ghenuche</b><small>ELI-NP / IFIN-HH</small></span></div>
+        <div class="inv"><span class="inv-av">DB</span><span class="inv-body"><b>Dimitri Batani</b><small>University of Bordeaux</small></span></div>
+        <div class="inv"><span class="inv-av">TO</span><span class="inv-body"><b>Tsuneyuki Ozaki</b><small>INRS-EMT</small></span></div>
+        <div class="inv"><span class="inv-av">NH</span><span class="inv-body"><b>Noah Hurst</b><small>University of Wisconsin</small></span></div>
+        <div class="inv"><span class="inv-av">EA</span><span class="inv-body"><b>Evan Aguirre</b><small>Plasma Unlimited</small></span></div>
+        <div class="inv"><span class="inv-av">IK</span><span class="inv-body"><b>Ioannis Kourakis</b><small>Khalifa University</small></span></div>
+        <div class="inv"><span class="inv-av">SG</span><span class="inv-body"><b>Soumen Ghosh</b><small>Ahmedabad University</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="block" id="register" style="border-bottom:0">
+    <div class="wrap">
+      <div class="cta">
+        <div class="eyebrow">See you in Hyderabad</div>
+        <h2>Be part of the conversation.</h2>
+        <p>Registration, travel details and the latest updates are on the official congress website.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#register">Register now</a>
+          <a class="btn btn-ghost" href="#register">Official website</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><b>ICPP 2026</b></div>
+    <div class="foot-links">
+      <a href="#program">Program</a>
+      <a href="#themes">Themes</a>
+      <a href="#speakers">Speakers</a>
+    </div>
+    <span>© 2026 · Hyderabad, India</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      document.querySelectorAll('.tab').forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+      tab.setAttribute('aria-selected', 'true');
+    });
+  });
+</script>
+</body>
+</html>
