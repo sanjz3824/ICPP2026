@@ -419,6 +419,10 @@ h2 em {
 .sess-head .ttl svg { width: 15px; height: 15px; color: var(--cyan); flex-shrink: 0; filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.5)); }
 .sess-head .count { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
 
+.sess-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 7px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em; color: var(--dim); }
+.sess-meta .room { padding: 2px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.sess-meta .chair { color: var(--dim); }
+
 .pl-list { list-style: none; margin-top: 12px; border-top: 1px solid var(--line); }
 .pl-list li { display: grid; grid-template-columns: 54px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .pl-list li:last-child { border-bottom: 0; }
@@ -435,6 +439,8 @@ h2 em {
   box-shadow: inset 12px 0 24px -18px var(--tc);
 }
 .tcode { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--tc); padding-top: 2px; font-weight: 500; }
+.troom { font-weight: 500; color: var(--dim); font-size: 10px; padding-top: 2px; opacity: 0.8; }
+.tchair { font-family: var(--mono); font-size: 10px; color: var(--dim); padding-top: 6px; display: block; opacity: 0.85; }
 .tnames { font-size: 12.5px; line-height: 1.55; color: var(--muted); }
 .tnames .nm { color: var(--ink); }
 .tnames .oral { color: var(--dim); font-size: 11.5px; }

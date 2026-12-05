@@ -215,6 +215,7 @@
                 </span>
                 <span class="count">${item.people.length} talks</span>
               </div>
+              ${(item.chair || item.room) ? `<div class="sess-meta">${item.room ? `<span class="room">${esc(item.room)}</span>` : ''}${item.chair ? `<span class="chair">Chair: ${esc(item.chair)}</span>` : ''}</div>` : ''}
               <ul class="pl-list">`;
 
         item.people.forEach((p) => {
@@ -251,20 +252,20 @@
               </div>
               <div class="tracks">`;
 
-        item.tracks.forEach(([code, names]) => {
+        item.tracks.forEach(([code, names, room, chair]) => {
           const color = TRACK_COLORS[code] || 'var(--cyan)';
           const rendered = names.map((n) => {
-            const isOral = /\(Oral\)$/i.test(n);
+            const isOral = /\((?:Oral|ORAL-CSCP)\)$/i.test(n);
             const isTbc = /^TBC/i.test(n);
-            const clean = n.replace(/\s*\(Oral\)$/i, '');
+            const clean = n.replace(/\s*\(Oral\)$/i, '').replace(/\s*\(Oral-CSCP\)$/i, '');
             if (isTbc) return `<span class="tbc">${esc(clean)}</span>`;
             return `<span class="nm">${esc(clean)}</span>${isOral ? ' <span class="oral">(oral)</span>' : ''}`;
           }).join(', ');
 
           html += `
                 <div class="track" style="--tc:${color}">
-                  <span class="tcode">${esc(code)}</span>
-                  <span class="tnames">${rendered}</span>
+                  <span class="tcode">${esc(code)}${room ? `<span class="troom">${esc(room)}</span>` : ''}</span>
+                  <span class="tnames">${rendered}${chair ? `<span class="tchair">Chair: ${esc(chair)}</span>` : ''}</span>
                 </div>`;
         });
 
