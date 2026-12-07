@@ -36,7 +36,7 @@ const PLENARY = [
   ['Mahendra Verma', 'Indian Institute of Technology, Kanpur', 'Complex and Strongly Coupled Plasmas', 'img/speakers/mahendra-verma.jpg', 'India', 'Turbulence, dynamos & complex plasma flows'],
   ['Abhijit Sen', 'Institute for Plasma Research', 'Fundamental Plasma', 'img/speakers/abhijit-sen.jpg', 'India', 'Nonlinear plasma dynamics & wave–particle interaction'],
   ['Victor Malka', 'Extreme Light Infrastructure - Nuclear Physics (ELI-NP)', 'Plasma Based Particle Acceleration', 'img/speakers/victor-malka.jpg', 'Romania', 'Laser wakefield accelerators & compact radiation sources'],
-  ['Edward Thomas Jr.', 'College of Science and Mathematics (COSAM)', 'Complex and Strongly Coupled Plasmas', 'img/speakers/edward-thomas.jpg', 'USA', 'Dusty plasmas, waves & strongly coupled systems'],
+  ['Edward Thomas Jr.', 'Auburn University', 'Complex and Strongly Coupled Plasmas', 'img/speakers/edward-thomas.jpg', 'USA', 'Dusty plasmas, waves & strongly coupled systems'],
   ['Takeshi Matsumoto', 'Division of Physics and Astronomy, Kyoto University', 'Fundamental Plasma', 'img/speakers/takeshi-matsumoto.jpg', 'Japan', 'Plasma turbulence & transport theory'],
   ['Tomo-Hiko Watanabe', 'Department of Physics, Nagoya University', 'Nuclear Fusion', 'img/speakers/tomo-hiko-watanabe.jpg', 'Japan', 'Gyrokinetic simulation of fusion plasmas'],
   ['Carolyn Kuranz', 'University of Michigan', 'Fundamental Plasma', 'img/speakers/carolyn-kuranz.jpg', 'USA', 'High-energy-density plasmas & laboratory astrophysics'],
@@ -208,7 +208,7 @@ const DAYS = [
       br('12:30 – 14:00', 'Lunch', '', 'meal'),
       pl('14:00 – 15:20', 'Plenary Session IV', [
         ['14:00 – 14:40', 'Swadesh Mahajan', 'University of Texas · Nuclear Fusion'],
-        ['14:40 – 15:20', 'Edward Thomas Jr.', 'COSAM · Complex & Strongly Coupled Plasmas']
+        ['14:40 – 15:20', 'Edward Thomas Jr.', 'Auburn University']
       ], 'Abhijit Sen', 'CS-II'),
       br('15:20 – 15:30', 'Short Break', '', 'break'),
       ss('15:30 – 17:00', 'Parallel Sessions · D', [
