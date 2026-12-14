@@ -287,6 +287,11 @@ h1 em {
 .cd small { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-top: 5px; }
 .cd-sep { font-family: var(--mono); font-size: 22px; color: var(--dim); line-height: 1; padding-bottom: 16px; }
 
+/* Closed-state message (replaces the countdown after the congress) */
+.countdown.congress-closed { text-align: center; }
+.countdown.congress-closed .countdown-label { color: var(--magenta); margin-bottom: 6px; }
+.countdown.congress-closed p { margin: 0; font-size: 15px; color: var(--muted); }
+
 /* hero visual — whole photo visible, no crop gimmicks */
 .stage {
   margin-top: 36px; position: relative; width: 100%; aspect-ratio: 3 / 2;

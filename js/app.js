@@ -92,32 +92,39 @@
     toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
-  /* ---------------------------------------------------------- countdown */
-  const target = Date.parse('2026-12-06T09:00:00+05:30');
-  const cd = {
-    d: $('[data-cd="d"]'),
-    h: $('[data-cd="h"]'),
-    m: $('[data-cd="m"]'),
-    s: $('[data-cd="s"]')
-  };
-  const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+  /* ---------------------------------------------------------- countdown
+     Optional: the live site may replace the countdown with a closed message.
+     Only run the timer when its elements exist. */
+  if ($('#countdown')) {
+    const target = Date.parse('2026-12-06T09:00:00+05:30');
+    const cd = {
+      d: $('[data-cd="d"]'),
+      h: $('[data-cd="h"]'),
+      m: $('[data-cd="m"]'),
+      s: $('[data-cd="s"]')
+    };
+    const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
 
-  function tick() {
-    const diff = target - Date.now();
-    if (diff <= 0) {
-      cd.d.textContent = cd.h.textContent = cd.m.textContent = cd.s.textContent = '00';
-      const label = $('.countdown-label');
-      if (label) label.textContent = 'Congress is live';
-      return;
+    function tick() {
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        if (cd.d) cd.d.textContent = '00';
+        if (cd.h) cd.h.textContent = '00';
+        if (cd.m) cd.m.textContent = '00';
+        if (cd.s) cd.s.textContent = '00';
+        const label = $('.countdown-label');
+        if (label) label.textContent = 'Congress is live';
+        return;
+      }
+      const sec = Math.floor(diff / 1000);
+      if (cd.d) cd.d.textContent = pad(Math.floor(sec / 86400));
+      if (cd.h) cd.h.textContent = pad(Math.floor((sec % 86400) / 3600));
+      if (cd.m) cd.m.textContent = pad(Math.floor((sec % 3600) / 60));
+      if (cd.s) cd.s.textContent = pad(sec % 60);
     }
-    const sec = Math.floor(diff / 1000);
-    cd.d.textContent = pad(Math.floor(sec / 86400));
-    cd.h.textContent = pad(Math.floor((sec % 86400) / 3600));
-    cd.m.textContent = pad(Math.floor((sec % 3600) / 60));
-    cd.s.textContent = pad(sec % 60);
+    tick();
+    setInterval(tick, 1000);
   }
-  tick();
-  setInterval(tick, 1000);
 
   /* --------------------------------------------------------------- tabs */
   const tabsEl = $('#dayTabs');
