@@ -288,9 +288,26 @@ h1 em {
 .cd-sep { font-family: var(--mono); font-size: 22px; color: var(--dim); line-height: 1; padding-bottom: 16px; }
 
 /* Closed-state message (replaces the countdown after the congress) */
-.countdown.congress-closed { text-align: center; }
-.countdown.congress-closed .countdown-label { color: var(--magenta); margin-bottom: 6px; }
-.countdown.congress-closed p { margin: 0; font-size: 15px; color: var(--muted); }
+.countdown.congress-closed {
+  display: flex; align-items: center; gap: 14px; text-align: left;
+  margin-top: 30px; padding: 16px 20px;
+  border-color: rgba(255, 43, 214, 0.28);
+  background: linear-gradient(120deg, rgba(255, 43, 214, 0.10), rgba(0, 229, 255, 0.05) 65%, transparent);
+}
+.cc-icon {
+  display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--magenta), var(--cyan)); color: #04060b;
+  box-shadow: 0 0 22px -6px var(--magenta);
+}
+.cc-icon svg { width: 22px; height: 22px; }
+.cc-copy .countdown-label { color: var(--magenta); margin-bottom: 4px; }
+.cc-copy p { margin: 0; font-size: 15px; color: var(--ink); }
+@media (max-width: 640px) {
+  .countdown.congress-closed { gap: 10px; padding: 14px; }
+  .cc-icon { width: 34px; height: 34px; }
+  .cc-icon svg { width: 18px; height: 18px; }
+}
 
 /* hero visual — whole photo visible, no crop gimmicks */
 .stage {
